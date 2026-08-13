@@ -1,0 +1,32 @@
+# Python virtual environments
+venv/
+env/
+ENV/
+.venv/
+
+# Environment variables & secrets (NEVER PUSH SECRETS TO GITHUB!)
+.env
+*.env.local
+
+# Databases & local storage
+*.db
+*.sqlite
+*.sqlite3
+postgres_data/
+
+# Byte-compiled / Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Playwright & browser test artifacts
+test-results/
+playwright-report/
+blob-report/
+.playwright/
+
+# IDE / Editor settings
+.vscode/
+.idea/
+*.swp
+.DS_Store

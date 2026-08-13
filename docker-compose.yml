@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  # Database Service
+  db:
+    image: postgres:15-alpine
+    container_name: tracker_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: tracker_user
+      POSTGRES_PASSWORD: secret_password
+      POSTGRES_DB: price_tracker_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # Tracker Engine Service
+  app:
+    build: .
+    container_name: tracker_engine
+    restart: on-failure
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgresql+asyncpg://tracker_user:secret_password@db:5432/price_tracker_db
+      HEADLESS: "true"
+    volumes:
+      - .:/app
+
+volumes:
+  postgres_data:
